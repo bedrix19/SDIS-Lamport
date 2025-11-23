@@ -286,7 +286,8 @@ class ExampleConsumer(object):
                     basic_deliver.delivery_tag, body, properties)
         self.acknowledge_message(basic_deliver.delivery_tag)
         if properties.type == "REQUEST":
-            site, logical_time = body.split(',')
+            body_str = body.decode('utf-8') if isinstance(body, bytes) else str(body)
+            site, logical_time = body_str.split(',')
             site, logical_time = int(site), int(logical_time)
             self._requestQ.add_request(site, logical_time)
             self._logical_time.value = max(self._logical_time.value, logical_time)+1
@@ -295,7 +296,8 @@ class ExampleConsumer(object):
             # send REPLY msg
             self.send_REPLY(properties.reply_to)
         elif properties.type == "REPLY":
-            site, logical_time = body.split(',')
+            body_str = body.decode('utf-8') if isinstance(body, bytes) else str(body)
+            site, logical_time = body_str.split(',')
             site, logical_time = int(site), int(logical_time)
             self._logical_time.value = max(self._logical_time.value, logical_time)+1
             self._replys[site-1] = logical_time
@@ -306,7 +308,8 @@ class ExampleConsumer(object):
             if self.can_enter_crtical_section():
                 self.enter_crtical_section()
         elif properties.type == "RELEASE":
-            site, logical_time = body.split(',')
+            body_str = body.decode('utf-8') if isinstance(body, bytes) else str(body)
+            site, logical_time = body_str.split(',')
             site, logical_time = int(site), int(logical_time)
             peek_site, peek_time = self._requestQ.peek_request()
             if peek_site != site:

@@ -1,1 +1,9 @@
 *.pyc
+
+venv
+
+*.log
+
+*.bak
+
+*.sh

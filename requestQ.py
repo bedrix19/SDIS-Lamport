@@ -57,6 +57,6 @@ if __name__ == "__main__":
     requestQ.add_request(1,1)
     requestQ.add_request(2,1)
     for i in range(3):
-       print requestQ.peek_request()
-       print requestQ.pop_request()
+       print(requestQ.peek_request())
+       print(requestQ.pop_request())
 
