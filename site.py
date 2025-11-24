@@ -73,15 +73,9 @@ if __name__ == '__main__':
     site = Site(sys.argv[1], sys.argv[2])
     site.run_consumer_process()
     site.start_publisher()
-
     # scenario begins here
-    for ronda in range(3):
-        # Espera aleatoria
-        time.sleep(random.randint(2, 5))
-        logging.info("Site[{}] solicita SC ronda {}".format(site._site_id, ronda+1))
+    if sys.argv[1] == '1':
+        time.sleep(1)
         site.request_for_critical_section()
-
     # scenario ends here
-    logging.info("Site[{}] ha terminado todas las rondas. Fin.".format(site._site_id))
-    time.sleep(5)  # Espera para que otros sites terminen de procesar RELEASE
-    exit(0)
+    site._p.join()
